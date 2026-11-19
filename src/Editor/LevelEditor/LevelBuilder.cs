@@ -302,13 +302,7 @@ namespace NST
 
             IgArchive archive = new IgArchive("Custom_Level.pak", GameVersion.NST);
 
-            string basePath = crashMode switch
-            {
-                0 => "maps/Crash1",
-                1 => "maps/Crash2",
-                2 => "maps/Crash3",
-                _ => "maps/Crash2"
-            };
+            string basePath = sourceFile.Path.Split("/").SkipLast(2).Aggregate((a, b) => a + "/" + b);
             string mainPath = $"{basePath}/Custom_Level/Custom_Level.igz";
             string cameraPath = $"{basePath}/Custom_Level/Custom_Level_Camera.igz";
             string lightingPath = $"{basePath}/Custom_Level/Custom_Level_lighting.igz";
